@@ -93,7 +93,8 @@ async function showChapter(index) {
   reader.scrollTo({ left: reader.scrollWidth, behavior: 'auto' });
 }
 async function start() {
-  const res = await fetch(bookDir + 'manifest.json?edition=11', { cache: 'no-store' });
+  const res = await fetch(bookDir + 'manifest.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('manifest ' + res.status);
   book = await res.json();
   const label = (chapter) => (isDialogue ? chapter.id : '軸 ' + chapter.id) + '｜' + chapter.title;
   picker.replaceChildren(...book.chapters.map((chapter, i) => new Option(label(chapter), i)));
@@ -104,7 +105,7 @@ async function start() {
   picker.addEventListener('change', () => showChapter(Number(picker.value)));
   await showChapter(0);
 }
-start().catch((e) => { reader.innerHTML = '<p class="loading">' + escapeHtml(e.message) + '</p>'; });
+start().catch(() => { reader.innerHTML = '<p class="loading">目次を読み込めませんでした。通信状態を確認して開き直してください。</p>'; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
