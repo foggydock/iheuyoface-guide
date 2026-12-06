@@ -20,6 +20,7 @@
     { "id": "16", "title": "「困ったことは、一つだけ」", "path": "chapters/16_komattakotohahitotsu.md" },
     { "id": "17", "title": "「同じゲームを、ちがう遊び方で」", "path": "chapters/17_chigauasobikata.md" },
     { "id": "18", "title": "「まずは、慣れないことに慣れていく」", "path": "chapters/18_narenaikoto.md" },
-    { "id": "19", "title": "「一番のためじゃなく、一緒に跳ぶ」", "path": "chapters/19_isshonitobu.md" }
+    { "id": "19", "title": "「一番のためじゃなく、一緒に跳ぶ」", "path": "chapters/19_isshonitobu.md" },
+    { "id": "20", "title": "「知っていることを、全部は出さない」", "path": "chapters/20_zenbuhadasanai.md" }
   ]
 }
